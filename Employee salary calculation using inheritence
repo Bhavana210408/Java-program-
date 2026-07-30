@@ -1,0 +1,129 @@
+import java.util.Scanner;
+class Employee
+{
+String name,address,mailid,mobileno;
+int empid;
+double bp,da,hra,pf,staffclub,gs,ns;
+Scanner sc=new Scanner(System.in);
+void getDetails()
+{
+System.out.print("Enter Employee id:");
+empid=sc.nextInt();
+sc.nextLine();
+System.out.println("Enter Employee name:");
+name=sc.nextLine();
+System.out.println("Enter Address:");
+address=sc.nextLine();
+System.out.println("Enter Mail ID:");
+mailid=sc.nextLine();
+System.out.println("Enter Mobile number:");
+mobileno=sc.nextLine();
+System.out.println("Enter basic pay:");
+bp=sc.nextDouble();
+}
+void display(String designation)
+{
+System.out.println("\n=====Pay slip=====");
+System.out.println("Designation:"+designation);
+System.out.println("Employee ID:"+empid);
+System.out.println("Employee Name:"+name);
+System.out.println("Addresss:"+address);
+System.out.println("Mail ID:"+mailid);
+System.out.println("Mobile Number:"+mobileno);
+System.out.println("\nBasic pay:"+bp);
+System.out.println("DA:"+da);
+System.out.println("HRA:"+hra);
+System.out.println("PF:"+pf);
+System.out.println("Staff club:"+staffclub);
+System.out.println("------------------");
+System.out.println("Gross pay:"+gs);
+System.out.println("Net salary:"+ns);
+}
+}
+class Programmer extends Employee
+{
+void calculateSalary(){
+da=bp*97/100;
+hra=bp*10/100;
+pf=bp*12/100;
+staffclub=bp*1/100;
+gs=bp+da+hra;
+ns=gs-pf-staffclub;
+}
+}
+class Assistant_professor extends Employee
+{
+void calculateSalary(){
+da=bp*110/100;
+hra=bp*20/100;
+pf=bp*12/100;
+staffclub=bp*5/100;
+gs=bp+da+hra;
+ns=gs-pf-staffclub;
+}
+}
+class Associate_professor extends Employee
+{
+void calculateSalary(){
+da=bp*130/100;
+hra=bp*30/100;
+pf=bp*12/100;
+staffclub=bp*10/100;
+gs=bp+da+hra;
+ns=gs-pf-staffclub;
+}
+}
+class Professor extends Employee
+{
+void calculateSalary(){
+da=bp*140/100;
+hra=bp*40/100;
+pf=bp*12/100;
+staffclub=bp*15/100;
+gs=bp+da+hra;
+ns=gs-pf-staffclub;
+}
+}
+public class Employeepayroll
+{
+public static void main(String[] args)
+{
+Scanner sc=new Scanner(System.in);
+System.out.println("1.Programmer");
+System.out.println("2.Assistant_professor");
+System.out.println("3.Associate_professor");
+System.out.println("4.Professor");
+System.out.println("Enter your choice");
+int choice=sc.nextInt();
+
+switch(choice)
+{
+case 1:
+Programmer p=new Programmer();
+p.getDetails();
+p.calculateSalary();
+p.display("Programmer");
+break;
+case 2:
+Assistant_professor ap=new Assistant_professor();
+ap.getDetails();
+ap.calculateSalary();
+ap.display("Assistant_professor");
+break;
+case 3:
+Associate_professor asp=new Associate_professor();
+asp.getDetails();
+asp.calculateSalary();
+asp.display("Associate_professor");
+break;
+case 4:
+Professor pr=new Professor();
+pr.getDetails();
+pr.calculateSalary();
+pr.display("Professor");
+break;
+default:
+System.out.println("Invalid choice");
+}
+}
+}
